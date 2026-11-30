@@ -76,9 +76,12 @@ Oprava (od 1.2.0.30): `host-safari/safari-keepalive.js` přidaný za `content.js
 čeká na odpověď, každých 10 s `KEEPALIVE`, událost, která service worker udrží; `background.js` ho
 při sestavení dostane ignorovat. Rozšíření pro Chrome a Edge beze změny.
 
+Ověřeno 30. 11. 2026 s 1.2.0.30 nainstalovanou přes 1.2.0.29 (aktualizace vyměnila bridge):
+SIGN s PINem zadaným po 169 s `ok`, stránka odpověď dostala, pak SIGN_BATCH `ok`.
+
 ## Co zbývá
 
-1. Nasadit 1.2.0.29 a upravený průvodce (`web/install`: Safari na macOS podporované, krok
+1. Nasadit 1.2.0.30 a upravený průvodce (`web/install`: Safari na macOS podporované, krok
    „zapněte rozšíření a povolte web“).
-2. Ověřit čekání na PIN přes 30 s (1.2.0.30), s eTokenem (SafeNet), na Apple Silicon a aktualizaci z 1.2.0.29
+2. Ověřit s eTokenem (SafeNet) a na Apple Silicon a aktualizaci z 1.2.0.29
    na další verzi (bridge se má vyměnit bez odhlášení).
