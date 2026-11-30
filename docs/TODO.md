@@ -34,11 +34,12 @@
       z open-eid, stejně jako zákaznická 1.1.2.0 (5. 3. 2021). Zůstala v `.wxs` v gitu a upgrade
       z 1.2.0.x bez práv správce kvůli ní padal s 1603. Instalátor česky, bez stránky s licencí.
 - [ ] Podpis MSI (Authenticode) přes Azure Artifact Signing: účet `mit-token-signing` (North Europe,
-      Basic, předplatné M.I.T. Consulting od 30. 11. 2026), ověření firmy podáno 30. 11. 2026
-      (1–30 pracovních dnů). `build/windows/build.ps1 -Sign` podepíše exe i MSI podle
-      `build/windows/artifact-signing.json`. Po schválení: profil certifikátu
-      `mit-token-signing-public` (Public Trust), role Certificate Profile Signer, `az login`,
-      první podepsané sestavení s novou verzí.
+      Basic, předplatné M.I.T. Consulting od 30. 11. 2026), ověření firmy schváleno 30. 11. 2026
+      (platí do 4. 3. 2029), profil `mit-token-signing-public` (Public Trust, CN=M.I.T. Consulting,
+      s.r.o., L=Praha, C=CZ). Roli Certificate Profile Signer mají mhapl, ahaas, mtulek, osterba.
+      `build/windows/build.ps1 -Sign` podepíše exe i MSI podle `build/windows/artifact-signing.json`,
+      potřebuje Azure CLI (`az login`) a .NET 10 runtime. Zkušebně podepsané 1.2.0.30 lokálně
+      (1. 12. 2026, podpisy platné); zbývá první vydání podepsaného MSI s novou verzí.
 - [ ] Instalace bez práv správce (registrace hosta pro uživatele: HKCU, `~/Library`, `~/.config`).
 
 ## Nativní host

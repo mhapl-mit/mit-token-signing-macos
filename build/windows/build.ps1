@@ -5,7 +5,7 @@
 #
 # -Sign signs chrome-token-signing.exe and the MSI packages (Authenticode) with Azure Artifact
 # Signing, account and certificate profile in build\windows\artifact-signing.json. Needs the
-# Windows SDK signtool, the .NET 8 runtime and an Azure sign-in with the role "Artifact Signing
+# Windows SDK signtool, the .NET 10 runtime (winget install Microsoft.DotNet.Runtime.10) and an Azure sign-in with the role "Artifact Signing
 # Certificate Profile Signer" on the account (az login, or AZURE_TENANT_ID, AZURE_CLIENT_ID and
 # AZURE_CLIENT_SECRET of a service principal). The signing client (dlib) is downloaded from
 # nuget.org on the first use. Without -Sign nothing is signed, as before.
@@ -63,6 +63,10 @@ function Get-SigningDlib {
 function Invoke-Sign([string]$file) {
     if (-not $Sign) { return }
     if (-not $script:signtool) {
+        # Without the runtime the dlib makes signtool crash without any message
+        if (-not (Test-Path "$env:ProgramFiles\dotnet\shared\Microsoft.NETCore.App\1[0-9].*")) {
+            throw "The signing client needs the .NET 10 runtime: winget install Microsoft.DotNet.Runtime.10"
+        }
         $script:signtool = Get-SignTool
         $script:dlib = Get-SigningDlib
     }
