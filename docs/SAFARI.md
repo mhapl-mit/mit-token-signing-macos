@@ -66,9 +66,19 @@ instalaci sám, spojení od podepsané app extension prošlo kontrolou podpisu.
 Po instalaci bylo nutné rozšíření v Safari povolit pro web (tlačítko na liště → *Vždy povolit
 na tomto webu*), dřívější povolení nepodepsané verze Safari nepřevzal.
 
+## Safari ukončí pozadí rozšíření po 30 s (30. 11. 2026)
+
+Při čisté instalaci zadával uživatel PIN 75 s. Safari 30 s po poslední události ukončil service worker
+rozšíření, i když čekal na odpověď z `sendNativeMessage()`; host podepsal (`SIGN ... 91.2 s: ok`),
+odpověď ale neměl kdo předat a stránka zůstala viset. Testy do 30 s procházely.
+
+Oprava (od 1.2.0.30): `host-safari/safari-keepalive.js` přidaný za `content.js` posílá, dokud stránka
+čeká na odpověď, každých 10 s `KEEPALIVE`, událost, která service worker udrží; `background.js` ho
+při sestavení dostane ignorovat. Rozšíření pro Chrome a Edge beze změny.
+
 ## Co zbývá
 
 1. Nasadit 1.2.0.29 a upravený průvodce (`web/install`: Safari na macOS podporované, krok
    „zapněte rozšíření a povolte web“).
-2. Ověřit s eTokenem (SafeNet), na Apple Silicon, delší čekání na PIN a aktualizaci z 1.2.0.29
+2. Ověřit čekání na PIN přes 30 s (1.2.0.30), s eTokenem (SafeNet), na Apple Silicon a aktualizaci z 1.2.0.29
    na další verzi (bridge se má vyměnit bez odhlášení).

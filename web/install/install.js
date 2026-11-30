@@ -67,8 +67,10 @@
         if (s.status === "no_extension") {
             if (safari) {
                 // In Safari the extension comes with the program, so step 3 goes first
-                step("extension", "missing", "Rozšíření v Safari chybí nebo není zapnuté pro tuto stránku.");
-                step("host", "missing", "Pokud program ještě nemáte, nainstalujte ho a pak zapněte rozšíření (krok 2).");
+                // Without the extension the page cannot see the program either, so step 3 stays neutral
+                step("extension", "missing", "Rozšíření není zapnuté nebo nemá povolenou tuto stránku. "
+                    + "Pokud ještě nemáte program, nainstalujte ho nejdřív (krok 3).");
+                step("host", null, "Ověří se po zapnutí rozšíření. Pokud program ještě nemáte, stáhněte ho a nainstalujte.");
             } else {
                 step("extension", "missing", "Rozšíření v prohlížeči chybí.");
                 step("host", null, "Ověří se po instalaci rozšíření.");
@@ -105,6 +107,10 @@
         document.getElementById("versions").textContent = "Rozšíření " + s.extensionVersion + " · program " + s.hostVersion;
     }
 
-    document.getElementById("again").onclick = check;
+    // Reload, not only check(): a newly installed or allowed extension (Chrome, Edge, Safari) injects
+    // its script only into pages loaded after that, a plain re-check would still find no extension
+    document.getElementById("again").onclick = function() {
+        location.reload();
+    };
     check();
 })();

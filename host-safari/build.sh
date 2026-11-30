@@ -50,7 +50,9 @@ chmod 755 scripts/postinstall
 # The web extension: the Chrome one without "key", with a toolbar button (Safari asks there for
 # access to the page) and the port emulated over sendNativeMessage
 RES="$APPEX/Contents/Resources"
-cp -R ../extension/_locales ../extension/*.png ../extension/content.js ../extension/page.js "$RES/"
+cp -R ../extension/_locales ../extension/*.png ../extension/page.js "$RES/"
+# keeps the background alive while the page waits (Safari ends it 30 s after its last event)
+cat ../extension/content.js safari-keepalive.js > "$RES/content.js"
 python3 -I - ../extension/manifest.json "$RES/manifest.json" <<'EOF'
 import json, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -58,9 +60,19 @@ m.pop("key", None)
 m["action"] = {"default_title": "MIT Token Signing", "default_icon": m["icons"]}
 json.dump(m, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 EOF
-{ cat safari-native.js; sed 's/chrome\.runtime\.connectNative(/safariConnectNative(/' ../extension/background.js; } \
-    > "$RES/background.js"
-grep -q "safariConnectNative(NATIVE_HOST)" "$RES/background.js"
+python3 -I - safari-native.js ../extension/background.js "$RES/background.js" <<'EOF'
+import sys
+shim, src, out = sys.argv[1:]
+js = open(src, encoding="utf-8").read()
+for old, new in [
+    ("chrome.runtime.connectNative(", "safariConnectNative("),
+    # KEEPALIVE from safari-keepalive.js only wakes the service worker, it is not for the host
+    ("\tif (sender.tab) {", '\tif (request["type"] === "KEEPALIVE") {\n\t\treturn false;\n\t}\n\tif (sender.tab) {'),
+]:
+    assert js.count(old) == 1, "background.js changed, update host-safari/build.sh: " + old
+    js = js.replace(old, new)
+open(out, "w", encoding="utf-8").write(open(shim, encoding="utf-8").read() + js)
+EOF
 
 sign --entitlements Extension/entitlements.plist "$APPEX"
 sign "$SUPPORT/token-signing-bridge"
