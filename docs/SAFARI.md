@@ -79,7 +79,7 @@ při sestavení dostane ignorovat. Rozšíření pro Chrome a Edge beze změny.
 Ověřeno 30. 11. 2026 s 1.2.0.30 nainstalovanou přes 1.2.0.29 (aktualizace vyměnila bridge):
 SIGN s PINem zadaným po 169 s `ok`, stránka odpověď dostala, pak SIGN_BATCH `ok`.
 
-## Dialog pro PIN otevřený 30 minut (30. 11. 2026, 1.2.0.30)
+## Dialog pro PIN otevřený 30 minut (30. 11. 2026, 1.2.0.30, opraveno v 1.2.0.31)
 
 Uživatel nechal dialog pro PIN otevřený asi 34 minut. Hlídač nečinnosti v bridge (hosta bez zpráv
 ukončí po 15 minutách) nerozlišil hosta, který čeká na PIN: ukončil ho, bridge skončil a stránka

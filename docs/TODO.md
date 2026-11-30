@@ -33,13 +33,13 @@
 - [x] MSI 1.2.0.26 znovu sestavené 18. 11. 2026 (Mac a Linux beze změny): bez akce pro Firefox
       z open-eid, stejně jako zákaznická 1.1.2.0 (5. 3. 2021). Zůstala v `.wxs` v gitu a upgrade
       z 1.2.0.x bez práv správce kvůli ní padal s 1603. Instalátor česky, bez stránky s licencí.
-- [ ] Podpis MSI (Authenticode) přes Azure Artifact Signing: účet `mit-token-signing` (North Europe,
+- [x] Podpis MSI (Authenticode) přes Azure Artifact Signing: účet `mit-token-signing` (North Europe,
       Basic, předplatné M.I.T. Consulting od 30. 11. 2026), ověření firmy schváleno 30. 11. 2026
       (platí do 4. 3. 2029), profil `mit-token-signing-public` (Public Trust, CN=M.I.T. Consulting,
       s.r.o., L=Praha, C=CZ). Roli Certificate Profile Signer mají mhapl, ahaas, mtulek, osterba.
       `build/windows/build.ps1 -Sign` podepíše exe i MSI podle `build/windows/artifact-signing.json`,
       potřebuje Azure CLI (`az login`) a .NET 10 runtime. Zkušebně podepsané 1.2.0.30 lokálně
-      (1. 12. 2026, podpisy platné); zbývá první vydání podepsaného MSI s novou verzí.
+      (1. 12. 2026, podpisy platné), první vydané podepsané MSI je 1.2.0.31.
 - [ ] Instalace bez práv správce (registrace hosta pro uživatele: HKCU, `~/Library`, `~/.config`).
 
 ## Nativní host
@@ -70,4 +70,6 @@
       (`host-safari/`), podepsaná verze ověřena s ProID+Q 30. 11. 2026, viz `docs/SAFARI.md`.
 - [x] 1.2.0.30 s průvodcem se Safari nasazeno na repos.mit-consulting.cz 30. 11. 2026
       (1.2.0.29 v Safari ztratila odpověď při PINu delším než 30 s).
+- [x] 1.2.0.31 nasazeno na repos.mit-consulting.cz 1. 12. 2026: MSI podepsaná přes Azure
+      Artifact Signing (M.I.T. Consulting, s.r.o.), Safari neukončí hosta, který čeká na PIN.
 - [ ] Safari: ověřit eToken a Apple Silicon.
