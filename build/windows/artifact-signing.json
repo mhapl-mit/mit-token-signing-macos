@@ -1,0 +1,5 @@
+{
+  "Endpoint": "https://neu.codesigning.azure.net",
+  "CodeSigningAccountName": "mit-token-signing",
+  "CertificateProfileName": "mit-token-signing-public"
+}
