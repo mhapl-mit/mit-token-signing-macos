@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Safari loads only sandboxed web extensions -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- the bridge agent outside the sandbox, which runs the native host -->
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>cz.mit.consulting.tokensigning.bridge</string>
+	</array>
+</dict>
+</plist>

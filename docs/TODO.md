@@ -61,3 +61,5 @@
       1.2.0.15 a starší ovladače podepsané výrobcem nenačtou (chyběly entitlements, `driver_error`).
 - [x] macOS: skript pro sestavení pro kolegu `build/macos/build.sh` (jen Xcode z App Store).
 - [ ] macOS: verze s CryptoTokenKit.
+- [ ] Safari: ověření 30. 11. 2026 prošlo (podpis přes bridge agenta mimo sandbox, `host-safari/`),
+      výsledky a zbývající kroky do produkce v `docs/SAFARI.md`.

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Package postinstall: loads the Safari bridge agent for the logged-in user (other users get it
+# at their next login) and registers the Safari app, so Safari offers the extension right away.
+# Never fails the installation.
+LABEL=cz.mit.consulting.tokensigning.bridge
+PLIST=/Library/LaunchAgents/$LABEL.plist
+APP="/Applications/MIT Token Signing.app"
+LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+
+USER_ID=$(stat -f %u /dev/console 2>/dev/null)
+if [ -n "$USER_ID" ] && [ "$USER_ID" -gt 0 ]; then
+    # an upgrade replaces the running bridge
+    launchctl bootout "gui/$USER_ID/$LABEL" 2>/dev/null
+    launchctl bootstrap "gui/$USER_ID" "$PLIST" 2>/dev/null
+    launchctl asuser "$USER_ID" sudo -u "#$USER_ID" "$LSREGISTER" -f "$APP" 2>/dev/null
+fi
+exit 0

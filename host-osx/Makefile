@@ -33,10 +33,16 @@ COMPONENT_PLIST = $(CURDIR)/tmp_component.plist
 PROJ = xcodebuild -project chrome-token-signing.xcodeproj -configuration Release \
 	ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
 	MARKETING_VERSION=$(VERSION) CURRENT_PROJECT_VERSION=$(BUILD_NUMBER)
-# The app must not be relocatable, otherwise installer updates any other copy with the same bundle ID
+# Safari: app with the extension in /Applications, bridge agent next to the host (../host-safari).
+# Signed ad hoc unless codesign/signed sets the Developer ID.
+SAFARI_SIGN = -
+SAFARI_BUILD = SAFARI_SIGN="$(SAFARI_SIGN)" sh ../host-safari/build.sh $(TMP_ROOT) $(BUILD_NUMBER)
+# No app may be relocatable, otherwise installer updates any other copy with the same bundle ID
 PKG_COMPONENT = pkgbuild --analyze --root $(TMP_ROOT) $(COMPONENT_PLIST) && \
-	plutil -replace 0.BundleIsRelocatable -bool NO $(COMPONENT_PLIST)
-PKG_BUILD = pkgbuild --root $(TMP_ROOT) --component-plist $(COMPONENT_PLIST) \
+	python3 -c "import plistlib, sys; f = sys.argv[1]; d = plistlib.load(open(f, 'rb')); \
+	[b.update(BundleIsRelocatable=False) for b in d]; plistlib.dump(d, open(f, 'wb'))" $(COMPONENT_PLIST)
+# postinstall loads the bridge agent for the logged-in user
+PKG_BUILD = pkgbuild --root $(TMP_ROOT) --component-plist $(COMPONENT_PLIST) --scripts ../host-safari/scripts \
 	--identifier $(PKG_ID) --version $(VERSIONEX) --install-location /
 
 .PHONY: build codesign pkg signed notarize clean install uninstall test
@@ -45,7 +51,9 @@ PKG_BUILD = pkgbuild --root $(TMP_ROOT) --component-plist $(COMPONENT_PLIST) \
 build:
 	rm -rf $(TMP_ROOT)
 	$(PROJ) install DSTROOT=$(TMP_ROOT)
+	$(SAFARI_BUILD)
 
+codesign: SAFARI_SIGN = Developer ID Application: $(SIGNER)
 codesign: build
 	codesign -f --timestamp --options=runtime --entitlements chrome-token-signing.entitlements \
 		-s "Developer ID Application: $(SIGNER)" "$(APP)"
@@ -73,7 +81,9 @@ install: build
 	sudo ditto $(TMP_ROOT) /
 
 uninstall:
-	sudo rm -rf "$(APP_DIR)"
+	-launchctl bootout gui/$$(id -u)/cz.mit.consulting.tokensigning.bridge
+	sudo rm -rf "$(APP_DIR)" "/Applications/MIT Token Signing.app" \
+		/Library/LaunchAgents/cz.mit.consulting.tokensigning.bridge.plist
 	sudo rm -f "/Library/Google/Chrome/NativeMessagingHosts/$(HOST_NAME).json" \
 		"/Library/Microsoft/Edge/NativeMessagingHosts/$(HOST_NAME).json" \
 		"/Library/Application Support/Chromium/NativeMessagingHosts/$(HOST_NAME).json"

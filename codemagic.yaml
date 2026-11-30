@@ -90,6 +90,20 @@ workflows:
           codesign -d --entitlements - "$APP" | grep -q disable-library-validation ||
             { echo "FAIL: the host lacks com.apple.security.cs.disable-library-validation"; exit 1; }
           echo "OK: signed, notarized, library validation disabled"
+          # Safari: the app with the extension, the bridge agent and its launchd plist (host-safari)
+          SAFARI="/Applications/MIT Token Signing.app"
+          BRIDGE="/Library/Application Support/MIT Token Signing/token-signing-bridge"
+          codesign --verify --deep --strict --verbose=2 "$SAFARI"
+          codesign --verify --strict --verbose=2 "$BRIDGE"
+          for c in "$SAFARI" "$SAFARI/Contents/PlugIns/TokenSigningExtension.appex" "$BRIDGE"; do
+            codesign -dv "$c" 2>&1 | grep -q "TeamIdentifier=6XLXADSD3Q" ||
+              { echo "FAIL: $c is not signed by the Developer ID"; exit 1; }
+          done
+          spctl --assess --type execute --verbose=2 "$SAFARI"
+          codesign -d --entitlements - "$SAFARI/Contents/PlugIns/TokenSigningExtension.appex" | grep -q app-sandbox ||
+            { echo "FAIL: the Safari extension is not sandboxed"; exit 1; }
+          plutil -lint /Library/LaunchAgents/cz.mit.consulting.tokensigning.bridge.plist
+          echo "OK: Safari app, extension and bridge signed"
     publishing:
       scripts:
         - name: Remove the keys
