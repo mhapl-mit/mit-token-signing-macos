@@ -5,7 +5,7 @@
 
     function step(id, cls, text) {
         var el = document.getElementById(id);
-        el.classList.remove("ok", "missing", "update");
+        el.classList.remove("ok", "missing", "update", "next");
         if (cls) {
             el.classList.add(cls);
         }
@@ -51,6 +51,13 @@
         }
         step("browser", "ok", browser + " na " + OS_NAMES[s.os] + " je v pořádku.");
         var safari = s.browser === "safari";
+        if (safari) {
+            // In Safari the extension comes with the program: program is step 2, extension step 3
+            var host = document.getElementById("host"), extension = document.getElementById("extension");
+            host.parentNode.insertBefore(host, extension);
+            host.querySelector(".mark").textContent = "2";
+            extension.querySelector(".mark").textContent = "3";
+        }
         document.getElementById("store").href = s.store;
         document.getElementById("how-store").hidden = safari;
         document.getElementById("how-safari").hidden = !safari;
@@ -67,10 +74,10 @@
         if (s.status === "no_extension") {
             if (safari) {
                 // In Safari the extension comes with the program, so step 3 goes first
-                // Without the extension the page cannot see the program either, so step 3 stays neutral
-                step("extension", "missing", "Rozšíření není zapnuté nebo nemá povolenou tuto stránku. "
-                    + "Pokud ještě nemáte program, nainstalujte ho nejdřív (krok 3).");
-                step("host", null, "Ověří se po zapnutí rozšíření. Pokud program ještě nemáte, stáhněte ho a nainstalujte.");
+                // Without the extension the page cannot tell whether the program is installed
+                step("host", "next", "Pokud program ještě nemáte, stáhněte ho a nainstalujte. "
+                    + "Pokud ho už máte, pokračujte krokem 3.");
+                step("extension", "missing", "Rozšíření není zapnuté nebo nemá povolenou tuto stránku.");
             } else {
                 step("extension", "missing", "Rozšíření v prohlížeči chybí.");
                 step("host", null, "Ověří se po instalaci rozšíření.");

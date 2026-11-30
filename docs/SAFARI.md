@@ -79,6 +79,13 @@ při sestavení dostane ignorovat. Rozšíření pro Chrome a Edge beze změny.
 Ověřeno 30. 11. 2026 s 1.2.0.30 nainstalovanou přes 1.2.0.29 (aktualizace vyměnila bridge):
 SIGN s PINem zadaným po 169 s `ok`, stránka odpověď dostala, pak SIGN_BATCH `ok`.
 
+## Dialog pro PIN otevřený 30 minut (30. 11. 2026, 1.2.0.30)
+
+Uživatel nechal dialog pro PIN otevřený asi 34 minut. Hlídač nečinnosti v bridge (hosta bez zpráv
+ukončí po 15 minutách) nerozlišil hosta, který čeká na PIN: ukončil ho, bridge skončil a stránka
+dostala `technical_error`. Oprava: host s rozpracovaným požadavkem se nikdy neukončí a bridge
+neskončí, dokud nějaký požadavek čeká (jako v Chrome, kde dialog čeká, dokud ho uživatel nezavře).
+
 ## Co zbývá
 
 1. Ověřit s eTokenem (SafeNet) a na Apple Silicon a aktualizaci z 1.2.0.29

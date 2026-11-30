@@ -6,6 +6,8 @@
 @property NSTask *task;
 @property NSFileHandle *input, *output;
 @property NSDate *used;
+// requests waiting for the host (e.g. the PIN dialog), such a host is never stopped as idle
+@property NSInteger pending;
 @end
 @implementation HostProcess
 @end
@@ -50,7 +52,7 @@ static HostProcess *start(NSString **error) {
     @synchronized (sessions) {
         for (NSString *sid in sessions.allKeys) {
             HostProcess *p = sessions[sid];
-            if (!p.task.running || -[p.used timeIntervalSinceNow] > limit) {
+            if (!p.task.running || (p.pending == 0 && -[p.used timeIntervalSinceNow] > limit)) {
                 os_log(logger, "Session %{public}@ ended", sid);
                 [p.task terminate];
                 [sessions removeObjectForKey:sid];
@@ -74,6 +76,7 @@ static HostProcess *start(NSString **error) {
             }
         }
         p.used = [NSDate date];
+        p.pending++;
     }
     @synchronized (p) {
         uint32_t size = (uint32_t)json.length;
@@ -88,7 +91,10 @@ static HostProcess *start(NSString **error) {
                 body = [p.output readDataUpToLength:size error:&e];
             }
         }
-        p.used = [NSDate date];
+        @synchronized (sessions) {
+            p.used = [NSDate date];
+            p.pending--;
+        }
         BOOL ok = body && body.length == size;
         if (!session.length || !ok) {
             [p.task terminate];

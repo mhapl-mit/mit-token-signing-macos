@@ -14,6 +14,8 @@
 
 static os_log_t logger;
 static NSDate *lastUse;
+// requests waiting for the host, the bridge does not quit meanwhile
+static NSInteger inFlight;
 
 #ifndef MIT_ANY_CALLER
 static NSString *callerRequirement(void) {
@@ -57,12 +59,18 @@ static BOOL callerAllowed(NSXPCConnection *c) {
 }
 
 - (void)send:(NSData *)json session:(NSString *)session reply:(void (^)(NSData *, NSString *))reply {
-    lastUse = [NSDate date];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        inFlight++;
+        lastUse = [NSDate date];
+    });
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSString *error = nil;
         NSData *response = [HostSession send:json session:session error:&error];
-        lastUse = [NSDate date];
         reply(response, error);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            inFlight--;
+            lastUse = [NSDate date];
+        });
     });
 }
 
@@ -77,10 +85,11 @@ int main(void) {
         NSXPCListener *listener = [[NSXPCListener alloc] initWithMachServiceName:MIT_BRIDGE_SERVICE];
         listener.delegate = bridge;
         [listener resume];
-        // A page closed without DONE leaves its host waiting: stop it after 15 minutes.
-        // Without sessions quit after 10 minutes, launchd starts the bridge again on demand.
+        // A page closed without DONE leaves its host waiting: stop it after 15 minutes without
+        // requests (a host waiting for the PIN is never stopped). Without sessions and requests
+        // quit after 10 minutes, launchd starts the bridge again on demand.
         [NSTimer scheduledTimerWithTimeInterval:60 repeats:YES block:^(NSTimer *t) {
-            if ([HostSession stopIdle:15 * 60] == 0 && -lastUse.timeIntervalSinceNow > 10 * 60) {
+            if ([HostSession stopIdle:15 * 60] == 0 && inFlight == 0 && -lastUse.timeIntervalSinceNow > 10 * 60) {
                 os_log(logger, "Bridge idle, quitting");
                 exit(0);
             }
