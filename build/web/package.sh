@@ -21,6 +21,8 @@ done
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp "$ROOT"/web/install/* "$OUT/"
+# macOS uninstall, the guide shows: curl -fsSL <guide>/uninstall.sh | sh
+cp "$ROOT/host-osx/uninstall.sh" "$OUT/uninstall.sh"
 cp "$DIST/mit-token-signing_$VERSION.x64.msi" "$OUT/mit-token-signing-x64.msi"
 cp "$DIST/mit-token-signing_$VERSION.x86.msi" "$OUT/mit-token-signing-x86.msi"
 cp "$DIST/mit-token-signing_$VERSION.pkg" "$OUT/mit-token-signing.pkg"

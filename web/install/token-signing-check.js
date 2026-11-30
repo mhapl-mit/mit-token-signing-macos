@@ -164,6 +164,7 @@
     global.TokenSigningCheck = {
         detect: detect,
         compare: compare,
+        platform: platform,
         files: FILES,
         store: STORE
     };

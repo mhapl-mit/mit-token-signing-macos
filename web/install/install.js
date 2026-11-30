@@ -107,6 +107,25 @@
         document.getElementById("versions").textContent = "Rozšíření " + s.extensionVersion + " · program " + s.hostVersion;
     }
 
+    // Uninstall: only the instructions for this OS (all of them on another OS), the macOS script
+    // from the same folder as this page (repos.mit-consulting.cz or the copy served by ERMS)
+    (function() {
+        var os = TokenSigningCheck.platform().os;
+        if (OS_NAMES[os]) {
+            ["windows", "macos", "linux"].forEach(function(o) {
+                document.getElementById("uninstall-" + o).hidden = o !== os;
+            });
+        }
+        var command = document.getElementById("uninstall-command");
+        command.textContent = "curl -fsSL " + new URL("uninstall.sh", location.href).href + " | sh";
+        document.getElementById("uninstall-copy").onclick = function() {
+            var button = this;
+            navigator.clipboard.writeText(command.textContent).then(function() {
+                button.textContent = "Zkopírováno";
+            });
+        };
+    })();
+
     // Reload, not only check(): a newly installed or allowed extension (Chrome, Edge, Safari) injects
     // its script only into pages loaded after that, a plain re-check would still find no extension
     document.getElementById("again").onclick = function() {

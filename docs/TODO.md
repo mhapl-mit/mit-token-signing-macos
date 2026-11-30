@@ -63,5 +63,6 @@
 - [ ] macOS: verze s CryptoTokenKit.
 - [x] Safari: od 1.2.0.29 je v `.pkg` aplikace s rozšířením pro Safari a bridge mimo sandbox
       (`host-safari/`), podepsaná verze ověřena s ProID+Q 30. 11. 2026, viz `docs/SAFARI.md`.
-- [x] 1.2.0.29 s průvodcem se Safari nasazeno na repos.mit-consulting.cz 30. 11. 2026.
+- [x] 1.2.0.30 s průvodcem se Safari nasazeno na repos.mit-consulting.cz 30. 11. 2026
+      (1.2.0.29 v Safari ztratila odpověď při PINu delším než 30 s).
 - [ ] Safari: ověřit eToken a Apple Silicon.

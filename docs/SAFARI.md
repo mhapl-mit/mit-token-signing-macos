@@ -81,7 +81,5 @@ SIGN s PINem zadaným po 169 s `ok`, stránka odpověď dostala, pak SIGN_BATCH 
 
 ## Co zbývá
 
-1. Nasadit 1.2.0.30 a upravený průvodce (`web/install`: Safari na macOS podporované, krok
-   „zapněte rozšíření a povolte web“).
-2. Ověřit s eTokenem (SafeNet) a na Apple Silicon a aktualizaci z 1.2.0.29
+1. Ověřit s eTokenem (SafeNet) a na Apple Silicon a aktualizaci z 1.2.0.29
    na další verzi (bridge se má vyměnit bez odhlášení).

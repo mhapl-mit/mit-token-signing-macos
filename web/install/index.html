@@ -108,6 +108,22 @@ for this OS. When the host answers, links to the signing test (test.html). The i
     <span id="versions"></span>
     <button class="button" id="again" type="button">Zkontrolovat znovu</button>
   </footer>
+  <details class="uninstall" id="uninstall">
+    <summary>Odinstalace programu MIT Token signing</summary>
+    <div id="uninstall-windows">
+      <p><b>Windows:</b> Nastavení → Aplikace → Nainstalované aplikace → <b>MIT Token Signing</b> → <b>Odinstalovat</b>.</p>
+    </div>
+    <div id="uninstall-macos">
+      <p><b>macOS:</b> otevřete Terminál (Aplikace → Nástroje → Terminál), vložte do něj tento příkaz,
+         stiskněte Enter a zadejte heslo k Macu:</p>
+      <p><code id="uninstall-command">curl -fsSL https://repos.mit-consulting.cz/token-sign/uninstall.sh | sh</code></p>
+      <button class="button secondary" id="uninstall-copy" type="button">Zkopírovat příkaz</button>
+      <p>Odebere program, aplikaci a rozšíření pro Safari. Ovladače karty zůstanou.</p>
+    </div>
+    <div id="uninstall-linux">
+      <p><b>Linux:</b> v terminálu <code>sudo apt remove mit-token-signing</code></p>
+    </div>
+  </details>
 </div>
 </main>
 <script src="token-signing-check.js"></script>

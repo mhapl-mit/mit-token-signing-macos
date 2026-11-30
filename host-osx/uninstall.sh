@@ -3,8 +3,8 @@
 # bridge agent and the native messaging manifests of Chrome, Edge and Chromium. The card drivers
 # and the browser extensions installed from the stores stay.
 #
-# Double-click it as "Odinstalovat MIT Token Signing.command" or run: sh uninstall.sh
-# Asks for the Mac password (sudo).
+# The install guide shows: curl -fsSL https://repos.mit-consulting.cz/token-sign/uninstall.sh | sh
+# (or run sh uninstall.sh). Asks for the Mac password (sudo).
 LABEL=cz.mit.consulting.tokensigning.bridge
 HOST=cz.mit.consulting
 APP="/Applications/MIT Token Signing.app"
