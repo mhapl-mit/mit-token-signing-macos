@@ -61,5 +61,6 @@
       1.2.0.15 a starší ovladače podepsané výrobcem nenačtou (chyběly entitlements, `driver_error`).
 - [x] macOS: skript pro sestavení pro kolegu `build/macos/build.sh` (jen Xcode z App Store).
 - [ ] macOS: verze s CryptoTokenKit.
-- [ ] Safari: ověření 30. 11. 2026 prošlo (podpis přes bridge agenta mimo sandbox, `host-safari/`),
-      výsledky a zbývající kroky do produkce v `docs/SAFARI.md`.
+- [x] Safari: od 1.2.0.29 je v `.pkg` aplikace s rozšířením pro Safari a bridge mimo sandbox
+      (`host-safari/`), podepsaná verze ověřena s ProID+Q 30. 11. 2026, viz `docs/SAFARI.md`.
+- [ ] Safari: nasadit 1.2.0.29 a průvodce se Safari, ověřit eToken a Apple Silicon.

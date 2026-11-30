@@ -36,6 +36,9 @@
         // (ajndpmmgagjlfgoegeadcgkiehlbcinl) stays at 0.0.6 until its publisher account is recovered
         edge: "https://chromewebstore.google.com/detail/mit-consulting-token-sign/hkckiflbaedpdigcjoeiacmfnlncpeoj"
     };
+    // Safari on macOS: the extension comes with the program (macOS package 1.2.0.28 and newer),
+    // the user turns it on in Safari settings
+    var SAFARI_STORE = "mit-token-signing.pkg";
 
     // Installer of the native host for every OS, relative to the install guide
     var FILES = {
@@ -117,7 +120,7 @@
             batch: false,
             updates: [],
             status: "ok",
-            store: STORE[p.browser] || null,
+            store: STORE[p.browser] || (p.browser === "safari" && p.os === "macos" ? SAFARI_STORE : null),
             download: p.os === "windows" ? FILES["windows-" + p.arch] : (FILES[p.os] || null)
         };
         if (p.os === "other") {

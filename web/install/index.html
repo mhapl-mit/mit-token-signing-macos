@@ -25,10 +25,10 @@ for this OS. When the host answers, links to the signing test (test.html). The i
     <li class="step" id="browser">
       <div class="mark">1</div>
       <div>
-        <h2>Prohlížeč Google Chrome nebo Microsoft Edge</h2>
+        <h2>Prohlížeč Google Chrome, Microsoft Edge nebo Safari</h2>
         <p class="state">Zjišťuji…</p>
         <div class="how">
-          <p>Podpis kartou funguje v prohlížečích Google Chrome a Microsoft Edge. Nainstalujte si jeden z nich
+          <p>Podpis kartou funguje v prohlížečích Google Chrome a Microsoft Edge, na Macu také v Safari. Nainstalujte si jeden z nich
              a otevřete v něm tuto stránku znovu.</p>
           <a class="button" href="https://www.google.com/chrome/" target="_blank" rel="noopener">Stáhnout Chrome</a>
           <a class="button secondary" href="https://www.microsoft.com/edge" target="_blank" rel="noopener">Stáhnout Edge</a>
@@ -41,8 +41,16 @@ for this OS. When the host answers, links to the signing test (test.html). The i
         <h2>Rozšíření M.I.T. Consulting Token signing</h2>
         <p class="state">Zjišťuji…</p>
         <div class="how">
-          <p>Otevřete obchod s rozšířeními, klikněte na <b>Přidat do prohlížeče</b> a potom tuto stránku obnovte.</p>
-          <a class="button" id="store" href="#" target="_blank" rel="noopener">Otevřít obchod s rozšířeními</a>
+          <div id="how-store">
+            <p>Otevřete obchod s rozšířeními, klikněte na <b>Přidat do prohlížeče</b> a potom tuto stránku obnovte.</p>
+            <a class="button" id="store" href="#" target="_blank" rel="noopener">Otevřít obchod s rozšířeními</a>
+          </div>
+          <div id="how-safari" hidden>
+            <p>Rozšíření pro Safari je součástí programu MIT Token signing. Nainstalujte nejdřív program (krok 3).</p>
+            <p>Pak v Safari otevřete <b>Safari → Nastavení → Rozšíření</b>, zaškrtněte <b>MIT Token Signing</b>
+               a v <b>Upravit webové stránky</b> u této stránky a stránek, kde podepisujete, zvolte <b>Povolit</b>.
+               Nakonec tuto stránku obnovte.</p>
+          </div>
           <div id="how-edge" hidden>
             <p>V Edge se rozšíření instaluje z Internetového obchodu Chrome: v obchodě nahoře klikněte na
                <b>Povolit rozšíření z jiných obchodů</b>, potvrďte <b>Povolit</b> a pak klikněte na <b>Získat</b>.</p>
@@ -65,6 +73,7 @@ for this OS. When the host answers, links to the signing test (test.html). The i
           </div>
           <div id="how-macos" hidden>
             <p>Otevřete stažený soubor a projděte instalaci, na konci zadejte heslo k Macu.
+               V Safari pak zapněte rozšíření podle kroku 2.
                Pak klikněte na <b>Zkontrolovat znovu</b>.</p>
           </div>
           <div id="how-linux" hidden>

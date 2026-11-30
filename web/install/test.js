@@ -325,7 +325,7 @@
             if (s.status !== "ok") {
                 var missing = {
                     unsupported_os: "Tento systém není podporován.",
-                    unsupported_browser: "Podpis kartou funguje jen v prohlížečích Google Chrome a Microsoft Edge.",
+                    unsupported_browser: "Podpis kartou funguje jen v prohlížečích Google Chrome, Microsoft Edge a Safari na Macu.",
                     no_extension: "V prohlížeči chybí rozšíření M.I.T. Consulting Token signing.",
                     no_host: "V počítači chybí program MIT Token signing."
                 }[s.status];

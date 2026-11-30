@@ -43,7 +43,7 @@ TokenSigningExtension.appex (sandbox) ── XPC ──► token-signing-bridge 
 - Rozšíření nemá ikonu na liště, takže si samo neřekne o přístup ke stránkám. Uživatel ho musí
   povolit v Safari → Nastavení → Rozšíření → Upravit webové stránky.
 
-## Produkční řešení (rozpracováno)
+## Produkční řešení (od 1.2.0.29)
 
 - `.pkg` pro macOS obsahuje i Safari: `/Applications/MIT Token Signing.app` (aplikace s rozšířením),
   `token-signing-bridge` vedle hosta a `/Library/LaunchAgents/cz.mit.consulting.tokensigning.bridge.plist`
@@ -56,10 +56,19 @@ TokenSigningExtension.appex (sandbox) ── XPC ──► token-signing-bridge 
 - Rozšíření pro Safari má tlačítko na liště (`action`), přes něj Safari nabídne povolení stránky.
 - Codemagic podepisuje a notarizuje i části pro Safari a kontroluje jejich podpis.
 
+## Ověření podepsaného balíčku 1.2.0.29 (30. 11. 2026)
+
+Balíček z Codemagic (build 14), podepsaný Developer ID a notarizovaný, nainstalovaný dvojklikem
+na MacBooku (macOS 13.7.8, Safari 18.6, ProID+Q), bez *Povolit nepodepsaná rozšíření*:
+VERSION, CERT (12 s), SIGN (25 s), SIGN_BATCH (28 s) vše `ok`. Bridge spustil launchd po
+instalaci sám, spojení od podepsané app extension prošlo kontrolou podpisu.
+
+Po instalaci bylo nutné rozšíření v Safari povolit pro web (tlačítko na liště → *Vždy povolit
+na tomto webu*), dřívější povolení nepodepsané verze Safari nepřevzal.
+
 ## Co zbývá
 
-1. Ověřit podepsaný balíček z Codemagic: rozšíření bez „Povolit nepodepsaná rozšíření“,
-   kontrolu podpisu volajícího, instalaci a aktualizaci.
-2. Průvodce a test: Safari na macOS mezi podporované prohlížeče, krok „zapněte rozšíření
-   a povolte web“, `token-signing-check.js` bez blokace Safari.
-3. Ověřit s eTokenem (SafeNet), na Apple Silicon a delší čekání na PIN.
+1. Nasadit 1.2.0.29 a upravený průvodce (`web/install`: Safari na macOS podporované, krok
+   „zapněte rozšíření a povolte web“).
+2. Ověřit s eTokenem (SafeNet), na Apple Silicon, delší čekání na PIN a aktualizaci z 1.2.0.29
+   na další verzi (bridge se má vyměnit bez odhlášení).

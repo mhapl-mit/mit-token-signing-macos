@@ -50,7 +50,10 @@
             return;
         }
         step("browser", "ok", browser + " na " + OS_NAMES[s.os] + " je v pořádku.");
+        var safari = s.browser === "safari";
         document.getElementById("store").href = s.store;
+        document.getElementById("how-store").hidden = safari;
+        document.getElementById("how-safari").hidden = !safari;
         document.getElementById("how-edge").hidden = s.browser !== "edge";
 
         var download = document.getElementById("download");
@@ -62,14 +65,22 @@
         });
 
         if (s.status === "no_extension") {
-            step("extension", "missing", "Rozšíření v prohlížeči chybí.");
-            step("host", null, "Ověří se po instalaci rozšíření.");
+            if (safari) {
+                // In Safari the extension comes with the program, so step 3 goes first
+                step("extension", "missing", "Rozšíření v Safari chybí nebo není zapnuté pro tuto stránku.");
+                step("host", "missing", "Pokud program ještě nemáte, nainstalujte ho a pak zapněte rozšíření (krok 2).");
+            } else {
+                step("extension", "missing", "Rozšíření v prohlížeči chybí.");
+                step("host", null, "Ověří se po instalaci rozšíření.");
+            }
             return;
         }
         // Without the host the extension cannot report its version
         var installed = "Rozšíření je nainstalované" + (s.extensionVersion ? " (verze " + s.extensionVersion + ")." : ".");
         if (s.updates.indexOf("extension") < 0) {
             step("extension", "ok", installed);
+        } else if (safari) {
+            step("extension", "ok", installed + " Novější verzi přinese aktualizace programu.");
         } else if (s.browser === "edge") {
             // The add-on in the Edge store is not updated, the current version is in the Chrome Web Store
             step("extension", "update", installed + " Nainstalujte novou verzi z Internetového obchodu Chrome a starou odeberte.");
