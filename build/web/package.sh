@@ -23,6 +23,12 @@ mkdir -p "$OUT"
 cp "$ROOT"/web/install/* "$OUT/"
 # macOS uninstall, the guide shows: curl -fsSL <guide>/uninstall.sh | sh
 cp "$ROOT/host-osx/uninstall.sh" "$OUT/uninstall.sh"
+# The server sends no cache headers: browsers keep the pages and scripts for a while, a cached
+# page with a new script breaks the guide. The pages load scripts and styles as file?v=<hash>.
+for f in install.css install.js test.js token-signing-check.js; do
+    h=$(sha256sum "$OUT/$f" | cut -c1-8)
+    sed -i "s/\"$f\"/\"$f?v=$h\"/" "$OUT/index.html" "$OUT/test.html"
+done
 cp "$DIST/mit-token-signing_$VERSION.x64.msi" "$OUT/mit-token-signing-x64.msi"
 cp "$DIST/mit-token-signing_$VERSION.x86.msi" "$OUT/mit-token-signing-x86.msi"
 cp "$DIST/mit-token-signing_$VERSION.pkg" "$OUT/mit-token-signing.pkg"

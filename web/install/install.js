@@ -114,9 +114,20 @@
         document.getElementById("versions").textContent = "Rozšíření " + s.extensionVersion + " · program " + s.hostVersion;
     }
 
+    // Reload, not only check(): a newly installed or allowed extension (Chrome, Edge, Safari) injects
+    // its script only into pages loaded after that, a plain re-check would still find no extension
+    document.getElementById("again").onclick = function() {
+        location.reload();
+    };
+    check();
+
     // Uninstall: only the instructions for this OS (all of them on another OS), the macOS script
-    // from the same folder as this page (repos.mit-consulting.cz or the copy served by ERMS)
+    // from the same folder as this page (repos.mit-consulting.cz or the copy served by ERMS).
+    // After check(): a page from an older guide (cached) has no uninstall part
     (function() {
+        if (!document.getElementById("uninstall")) {
+            return;
+        }
         var os = TokenSigningCheck.platform().os;
         if (OS_NAMES[os]) {
             ["windows", "macos", "linux"].forEach(function(o) {
@@ -132,11 +143,4 @@
             });
         };
     })();
-
-    // Reload, not only check(): a newly installed or allowed extension (Chrome, Edge, Safari) injects
-    // its script only into pages loaded after that, a plain re-check would still find no extension
-    document.getElementById("again").onclick = function() {
-        location.reload();
-    };
-    check();
 })();
